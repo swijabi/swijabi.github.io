@@ -234,8 +234,8 @@
       </div>
       <div class="card__body">
         <div class="card__title"><h3>${esc(it.title)}</h3>${it.group ? `<small>${esc(it.group)}</small>` : ""}</div>
-        ${it.sub ? `<p class="card__sub">${esc(it.sub)}</p>` : ""}
-        <div class="files">${it.files.map(fileLink).join("")}</div>
+        ${it.sub && it.cat !== "mock" ? `<p class="card__sub">${esc(it.sub)}</p>` : ""}
+        ${it.cat === "mock" ? "" : `<div class="files">${it.files.map(fileLink).join("")}</div>`}
       </div>`;
     const m = $(".card__media", c);
     m.onclick = () => openLb(it);
@@ -350,7 +350,6 @@
   // ---------- Fonts ----------
   const fontsEl = $("#fonts");
   const samples = { Ysabeau: "Swim freely, move boldly.", NotoArabic: "سويجابي — للسباحة والرياضة" };
-  const glyphs = { Ysabeau: "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk 0123456789 & ! ?", NotoArabic: "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ٠١٢٣٤٥٦٧٨٩" };
   D.fonts.forEach(f => {
     const ar = f.family === "NotoArabic";
     const el = h("article", { class: "font reveal" });
@@ -360,11 +359,7 @@
       <div class="font__controls">
         <label>Size</label><input type="range" min="18" max="120" value="56" data-k="size"><output>56</output>
         <label>Weight</label><input type="range" min="${ar ? 100 : 100}" max="900" value="${ar ? 500 : 500}" step="1" data-k="weight"><output>500</output>
-        ${ar ? "" : '<label>Italic</label><label class="italic-toggle"><input type="checkbox" data-k="italic"> Try the italic</label><span></span>'}
       </div>
-      <div class="font__glyphs" style="font-family:${f.family}" ${ar ? 'dir="rtl"' : ""}>${glyphs[f.family]}</div>
-      <div class="font__weights">${[100, 200, 300, 400, 500, 600, 700, 800, 900].map(w => `<button data-w="${w}" style="font-family:${f.family};font-weight:${w}">${w}</button>`).join("")}</div>
-      <p class="card__sub" style="margin:0">Variable font + ${f.statics} static weights · SIL Open Font License</p>
       <div class="files">${f.files.map(x => `<a class="file" href="${x.href}" download data-dl>${esc(x.name.replace(/-VariableFont.*|\.txt/, m => m.startsWith(".") ? " (License)" : " Variable"))} <em>${x.size}</em></a>`).join("")}
         <a class="file" href="_site/zips/Swijabi-Fonts.zip" download data-dl>Full family ZIP <em>5.5 MB</em></a></div>`;
     const s = $(".font__sample", el);
@@ -373,8 +368,6 @@
       if (r.dataset.k === "size") s.style.fontSize = r.value + "px"; else s.style.fontWeight = r.value;
     });
     s.style.fontWeight = 500;
-    const it = $("[data-k=italic]", el); if (it) it.onchange = () => s.style.fontStyle = it.checked ? "italic" : "normal";
-    $$("[data-w]", el).forEach(b => b.onclick = () => { const r = $("[data-k=weight]", el); r.value = b.dataset.w; r.oninput(); });
     fontsEl.append(el);
   });
 
