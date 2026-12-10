@@ -104,7 +104,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: .95; margin
 .critter.is-grabbed { cursor: grabbing; z-index: 20; }
 .critter.is-grabbed img { scale: 1.12; animation-play-state: paused; }
 .critter.is-homing { transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
-.critter.in-section { top: 26px !important; }
+.critter.in-section { left: auto !important; right: 4vw; top: 14px !important; width: auto !important; height: 86px; }
+.critter.in-section img { height: 100%; width: auto; }
 .critter.in-section img { animation-duration: 10s; }
 .burst { position: absolute; pointer-events: none; z-index: 30; line-height: 1; font-weight: 800; }
 @keyframes bob { 50% { translate: 0 -18px; rotate: 3deg; } }
@@ -352,7 +353,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: .95; margin
   .grid--illu .card.wide { grid-column: auto; }
   .critter.hide-sm { display: none; }
   .critter.in-hero { opacity: .9; }
-  .critter.in-section { width: 76px !important; top: 14px !important; }
+  .critter.in-section { right: 16px; top: 10px !important; height: 58px; }
   .finder__list li a { grid-template-columns: 46px 1fr auto; } .finder__list .path { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

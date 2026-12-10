@@ -130,7 +130,7 @@
   [["guidebook", "Starfish"], ["logos", "Seahorse"], ["colors", "Seashells"], ["type", "Doves"], ["illustrations", "Floral Hare"],
    ["printings", "Palm Trees"], ["mockups", "Fish"], ["everything", "Red Frog"]].forEach(([id, n], k) => {
     const sec = document.getElementById(id); if (!sec) return;
-    critter(sec, n, { x: k % 2 ? 2 : 88, y: 0, w: "min(10vw, 130px)", depth: 1, rot: k % 2 ? -8 : 8, cls: "in-section", delay: k });
+    critter(sec, n, { x: 0, y: 0, w: "min(10vw, 130px)", depth: 1, rot: k % 2 ? -8 : 8, cls: "in-section", delay: k });
   });
 
   // Mouse parallax in the hero, scroll parallax beside sections
@@ -145,7 +145,7 @@
       critters.forEach(st => {
         if (st.drag) return;
         if (st.c.classList.contains("in-hero")) { if (scrollY > innerHeight) return; st.px = mx * st.depth; st.py = my * st.depth; }
-        else { const r = st.container.getBoundingClientRect(); st.px = 0; st.py = Math.max(-80, Math.min(80, (r.top - innerHeight * .3) * -.12)); }
+        else { const r = st.container.getBoundingClientRect(); st.px = Math.max(-14, Math.min(14, (r.top - innerHeight * .3) * -.03)); st.py = 0; }
         st.render();
       });
     });
