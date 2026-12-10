@@ -1,0 +1,4 @@
+/files/*
+  X-Robots-Tag: noindex
+/_site/zips/*
+  Content-Disposition: attachment
