@@ -388,22 +388,9 @@
 
   // ---------- Packs + finder ----------
   $("#packs").innerHTML = ZIPS.map(z => `<a class="pack" href="${z.href}" download data-dl><span>${z.count}</span><b>${z.title}</b><span>${z.desc}</span><i>${z.key === "guide" ? "PDF" : "ZIP"} · ${z.size}</i></a>`).join("");
-  const all = [];
-  all.push({ cat: "guide", title: "Swijabi Guidebook", f: D.guide });
-  D.items.forEach(it => (it.variants ? [["Deep Navy", it.variants.navy.files], ["Electric Blue", it.variants.blue.files]] : [["", it.files]]).forEach(([c, fs]) => fs.forEach(f => all.push({ cat: it.cat, title: c ? `${it.title} · ${c}` : it.title, f }))));
-  D.fonts.forEach(ft => ft.files.forEach(f => all.push({ cat: "font", title: ft.title, f })));
-  ZIPS.slice(1).forEach(z => all.push({ cat: z.key, title: z.title + " pack", f: { href: z.href, name: z.href.split("/").pop(), size: z.size, ext: "ZIP" } }));
-  const list = $("#finderList");
-  const render = q => {
-    q = q.trim().toLowerCase();
-    const res = all.filter(x => !q || [x.title, x.f.name, x.f.ext, CAT[x.cat], decodeURIComponent(x.f.href)].join(" ").toLowerCase().includes(q));
-    list.innerHTML = res.length ? res.map(x => `<li><a href="${x.f.href}" download data-dl><span class="ext">${x.f.ext}</span><span><b>${esc(x.title)}</b> — ${esc(x.f.name)}</span><span class="path">${CAT[x.cat]}</span><span class="size">${x.f.size}</span></a></li>`).join("")
-      : `<li class="finder__empty">No files match “${esc(q)}”.</li>`;
-  };
-  $("#search").oninput = e => render(e.target.value); render("");
 
   // ---------- Card hover: the yellow spreads from (and shrinks back to) the mouse position ----------
-  const setOrigin = (c, e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); };
+  const setOrigin = (c, e) => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty("--x", x + "px"); c.style.setProperty("--y", y + "px"); c.style.setProperty("--d", 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 8 + "px"); };
   document.addEventListener("pointerover", e => { const c = e.target.closest?.(".card"); if (c && !c.contains(e.relatedTarget)) setOrigin(c, e); });
   document.addEventListener("pointerout", e => { const c = e.target.closest?.(".card"); if (c && !c.contains(e.relatedTarget)) setOrigin(c, e); });
 
