@@ -245,13 +245,12 @@
     const c = h("article", { class: "card reveal" + (it.wide ? " wide" : "") + (it.preview.endsWith("star-a.png") ? " card--onblue" : "") });
     c.innerHTML = `
       <div class="card__media" role="button" tabindex="0" aria-label="Preview ${esc(it.title)}">
-        ${it.cat === "mock" ? '<span class="badge">PSD</span>' : ""}
         <img loading="lazy" src="${it.preview}" alt="${esc(it.title)}">
       </div>
       <div class="card__body">
         <div class="card__title"><h3>${esc(it.title)}</h3>${it.group ? `<small>${esc(it.group)}</small>` : ""}</div>
         ${it.sub && it.cat !== "mock" ? `<p class="card__sub">${esc(it.sub)}</p>` : ""}
-        ${it.cat === "mock" ? "" : `<div class="files">${it.files.map(fileLink).join("")}</div>`}
+        <div class="files">${it.files.map(fileLink).join("")}</div>
       </div>`;
     const m = $(".card__media", c);
     m.onclick = () => openLb(it);

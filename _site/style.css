@@ -37,7 +37,7 @@ body[data-line="sport"] {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
 body {
   margin: 0; background: #fff; color: var(--ink); overflow-x: clip;
   font-family: "Ysabeau", "Noto Sans Arabic", system-ui, sans-serif;
@@ -73,8 +73,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: .95; margin
 /* Glass header (Leonardo-style): light tint + blur; Chromium also gets the refracting SVG lens */
 .nav__glass { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgba(255,255,255,.22);
-  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
-.glass-lens .nav__glass { backdrop-filter: url(#swjGlass) blur(12px) saturate(1.5); }
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.glass-lens .nav__glass { backdrop-filter: url(#swjGlass) blur(12px); }
 .nav.is-solid .nav__glass { background: rgba(255,255,255,.34); }
 .nav__logo img { height: 22px; transition: filter .3s; }
 .nav__links { display: flex; gap: 22px; margin-left: auto; }
@@ -519,8 +519,8 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 /* ===== Guidebook: chapters on the left, page on the right ===== */
 .toc__subs { display: none !important; }            /* section buttons row removed */
 .book { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: "toc stage" "toc progress" "toc bar"; column-gap: 18px; align-items: start; }
-.book .toc { grid-area: toc; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto; padding: 2px; max-height: calc(100svh - 150px); align-self: stretch; }
-.book .book__stage { grid-area: stage; width: min(100%, calc((100svh - 240px) * 16 / 9)); margin-inline: auto; }
+.book .toc { grid-area: toc; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto; padding: 2px; max-height: calc(100svh - 170px); align-self: stretch; }
+.book .book__stage { grid-area: stage; width: min(100%, calc((100svh - 262px) * 16 / 9)); margin-inline: auto; }
 .book .book__progress { grid-area: progress; }
 .book .book__bar { grid-area: bar; }
 .book:fullscreen .book__stage { width: 100%; margin: 0; }
@@ -550,3 +550,29 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 }
 /* keep swaying section illustrations from widening the page */
 .section { overflow-x: clip; }
+
+
+/* ===== Header: same color as the page, bigger ===== */
+.nav__glass { background: rgba(255,255,255,.5); }
+.nav.is-solid .nav__glass { background: rgba(255,255,255,.7); }
+[data-theme="dark"] .nav__glass { background: rgba(2,22,52,.5); }
+[data-theme="dark"] .nav.is-solid .nav__glass { background: rgba(2,22,52,.72); }
+.nav { padding: 22px 40px; gap: 30px; }
+.nav__logo img { height: 30px; }
+.nav__links { gap: 28px; }
+.nav__links a { font-size: 17px; }
+.nav .nav__cta { padding: 12px 24px; font-size: 16px; }
+.theme-toggle { width: 46px; height: 46px; }
+.theme-toggle svg { width: 21px; height: 21px; }
+.nav__burger { width: 42px; height: 42px; }
+@media (max-width: 860px) {
+  .nav { padding: 16px 20px; }
+  .nav__logo img { height: 26px; }
+  .theme-toggle { width: 42px; height: 42px; }
+}
+
+/* ===== Dark mode hovers: yellow fill with navy text (like light mode) ===== */
+[data-theme="dark"] .play__item:hover,
+[data-theme="dark"] .play__tools button:hover,
+[data-theme="dark"] .pack:hover { background: var(--yellow); color: var(--navy); }
+[data-theme="dark"] .play__tools button.is-primary:hover { background: var(--electric); color: #fff; }
