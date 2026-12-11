@@ -415,3 +415,102 @@ input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio
 
 /* Cream boxes (instead of pure white) */
 .bundle:not(.bundle--dark) { background: var(--cream); }
+
+
+/* ===================== Dark mode ===================== */
+/* Toggle button (sun in dark mode, moon in light mode) */
+.theme-toggle { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; display: grid; place-items: center; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(3,36,92,.2); transition: background .25s, transform .4s var(--ease); }
+.theme-toggle:hover { background: var(--yellow); color: var(--navy); transform: rotate(-20deg); }
+.theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; transition: opacity .3s, transform .4s var(--ease); }
+.theme-toggle .sun { opacity: 0; transform: scale(.5) rotate(-90deg); }
+[data-theme="dark"] .theme-toggle .sun { opacity: 1; transform: none; }
+[data-theme="dark"] .theme-toggle .moon { opacity: 0; transform: scale(.5) rotate(90deg); }
+@media (max-width: 1100px) { .theme-toggle { margin-left: auto; } .nav__burger { margin-left: 8px; } }
+
+/* Smooth switch between themes */
+html.theme-anim, html.theme-anim body, html.theme-anim * { transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s, box-shadow .45s !important; }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #021634;           /* page */
+  --ink: #fff8ef;          /* text (cream) */
+  --cream: #0b2856;        /* surfaces: cards, panels */
+  --cream2: #12346b;       /* raised surfaces */
+  --line: rgba(255,248,239,.12);
+  --line-2: rgba(255,248,239,.22);
+}
+[data-theme="dark"] body,
+[data-theme="dark"] .hero,
+[data-theme="dark"] .section--cream2 { background: var(--bg); }
+
+/* Header */
+[data-theme="dark"] .nav__glass { background: rgba(2,22,52,.38); }
+[data-theme="dark"] .nav.is-solid .nav__glass { background: rgba(2,22,52,.6); }
+[data-theme="dark"] .nav__logo img { filter: brightness(0) invert(1); }
+[data-theme="dark"] .theme-toggle { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .nav.open .nav__links { background: var(--bg); box-shadow: 0 10px 20px rgba(0,0,0,.4); }
+
+/* Buttons: light pill with navy text */
+[data-theme="dark"] .btn { color: var(--navy); }
+[data-theme="dark"] .btn:hover { color: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.7); }
+[data-theme="dark"] .btn--light { background: #fff8ef; color: var(--navy); }
+[data-theme="dark"] .book__btn { background: var(--electric); color: #fff; box-shadow: inset 0 0 0 1.5px var(--electric); }
+[data-theme="dark"] .book__btn--outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .book__btn:hover { background: #fff8ef; color: var(--navy); box-shadow: inset 0 0 0 1.5px #fff8ef; }
+[data-theme="dark"] .chip.is-on, [data-theme="dark"] .chip:hover { color: var(--navy); }
+[data-theme="dark"] .csub-nav a { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .csub-nav a:hover { background: #fff8ef; color: var(--navy); }
+
+/* Lines & rings */
+[data-theme="dark"] .card, [data-theme="dark"] .font, [data-theme="dark"] .book { box-shadow: 0 0 0 1px var(--line); }
+[data-theme="dark"] .card:hover { box-shadow: 0 24px 40px -26px rgba(0,0,0,.8); }
+[data-theme="dark"] .card__media { border-bottom-color: var(--line); }
+[data-theme="dark"] .csub { border-top-color: var(--line); }
+[data-theme="dark"] .bundle { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .toc__sub { box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .book__progress button { background: var(--line); }
+[data-theme="dark"] .tint-switch button { border-color: var(--line-2); }
+[data-theme="dark"] .tint-switch button.is-on { outline-color: #fff8ef; }
+
+/* Guidebook table of contents */
+[data-theme="dark"] .toc__k { background: var(--bg); }
+[data-theme="dark"] .toc__tab.is-on { background: var(--electric); color: #fff; }
+[data-theme="dark"] .toc__tab.is-on .toc__k { background: #fff; color: var(--electric); }
+[data-theme="dark"] .toc__now { color: #8fb0ff; }
+
+/* Cards: navy artwork keeps a cream tile so it stays visible */
+[data-theme="dark"] .grid--logos .card__media { background: #fff8ef; }
+[data-theme="dark"] .card:hover { color: var(--navy); }   /* text on the yellow hover fill */
+[data-theme="dark"] .file { background: var(--cream2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+[data-theme="dark"] .file:hover { background: #fff8ef; color: var(--navy); }
+[data-theme="dark"] .card:hover .file { background: rgba(255,255,255,.55); color: var(--navy); box-shadow: inset 0 0 0 1.5px rgba(3,36,92,.2); }
+[data-theme="dark"] .card:hover .file:hover { background: var(--navy); color: #fff8ef; }
+
+/* Colors section */
+[data-theme="dark"] .cgrid__line { background: var(--cream2); }
+
+/* Everything (blue) section */
+[data-theme="dark"] .section--blue { background: var(--royal); color: #fff8ef; }
+[data-theme="dark"] .section--blue h2, [data-theme="dark"] .section--blue .label { color: #fff8ef; }
+[data-theme="dark"] .pack { background: var(--bg); }
+[data-theme="dark"] .pack:hover { color: var(--navy); }
+[data-theme="dark"] .finder input { background: var(--bg); color: var(--ink); }
+[data-theme="dark"] .finder__list .ext { background: #fff8ef; color: var(--navy); }
+
+/* Footer, toast, lightbox */
+[data-theme="dark"] .footer { background: #010d22; color: #fff8ef; }
+[data-theme="dark"] .toast { color: var(--navy); }
+[data-theme="dark"] .lightbox { background: rgba(1,10,28,.9); }
+[data-theme="dark"] .lightbox__img { background: #fff8ef; }
+[data-theme="dark"] .lightbox__close { color: #fff8ef; }
+
+/* Playground */
+[data-theme="dark"] .play { color: var(--ink); }
+[data-theme="dark"] .play__item { background: var(--cream2); }
+[data-theme="dark"] .play__item:hover { color: var(--navy); }
+[data-theme="dark"] .play__tools button { background: var(--cream2); color: var(--ink); }
+[data-theme="dark"] .play__tools button:hover { color: var(--navy); }
+[data-theme="dark"] .play__tools button.is-primary { background: #fff8ef; color: var(--navy); }
+[data-theme="dark"] .play__tools button.is-primary:hover { background: var(--electric); color: #fff; }
+[data-theme="dark"] .play__bg.is-on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #fff8ef; }
+[data-theme="dark"] .cgrid, [data-theme="dark"] .combo { box-shadow: 0 0 0 1px var(--line-2); }

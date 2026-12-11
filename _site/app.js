@@ -37,6 +37,20 @@
   }, true);
 
   // ---------- Nav ----------
+  // Dark mode: follows the system until the visitor picks; the choice is remembered.
+  const root = document.documentElement, tBtn = $("#themeToggle");
+  const setTheme = (t, save) => {
+    root.classList.add("theme-anim"); root.dataset.theme = t;
+    tBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    if (save) try { localStorage.setItem("swj-theme", t); } catch (e) {}
+    clearTimeout(setTheme.t); setTheme.t = setTimeout(() => root.classList.remove("theme-anim"), 500);
+  };
+  tBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  tBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let saved = null; try { saved = localStorage.getItem("swj-theme"); } catch (err) {}
+    if (!saved) setTheme(e.matches ? "dark" : "light", false);
+  });
   // The SVG lens in backdrop-filter only renders in Chromium browsers; others keep the frosted blur.
   if (navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand))) document.documentElement.classList.add("glass-lens");
   const nav = $("#nav");

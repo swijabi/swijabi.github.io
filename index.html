@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* apply the saved or system theme before the page paints */
+(function () { try { var t = localStorage.getItem("swj-theme"); if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
 <title>Swijabi — Brand Deliverables</title>
 <meta name="description" content="Swijabi Swim & Sport — the full visual identity: guidebook, logos, colors, typefaces, illustrations, printing files and mockups.">
 <meta name="robots" content="noindex, nofollow">
@@ -12,7 +15,7 @@
 <link rel="icon" href="_site/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="_site/apple-touch-icon.png">
 <meta property="og:image" content="https://swijabi.github.io/_site/favicon-512.png">
-<link rel="stylesheet" href="_site/style.css?v=23">
+<link rel="stylesheet" href="_site/style.css?v=25">
 </head>
 <body>
 
@@ -43,6 +46,10 @@
     <a href="#mockups">Mockups</a>
   </nav>
   <a class="btn btn--small nav__cta" href="#everything">Download all</a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+  </button>
   <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
 </header>
 
@@ -242,8 +249,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="_site/config.js?v=23"></script>
-<script src="_site/data.js?v=23"></script>
-<script src="_site/app.js?v=23"></script>
+<script src="_site/config.js?v=25"></script>
+<script src="_site/data.js?v=25"></script>
+<script src="_site/app.js?v=25"></script>
 </body>
 </html>
