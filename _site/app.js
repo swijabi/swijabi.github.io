@@ -387,7 +387,7 @@
   });
 
   // ---------- Packs + finder ----------
-  $("#packs").innerHTML = ZIPS.map(z => `<a class="pack" href="${z.href}" download data-dl><span>${z.count}</span><b>${z.title}</b><span>${z.desc}</span><i>${z.key === "guide" ? "PDF" : "ZIP"} · ${z.size}</i></a>`).join("");
+  $("#packs").innerHTML = ZIPS.map(z => `<a class="pack" href="${z.href}" download data-dl><span>${z.count}</span><b>${z.title}</b><i>${z.key === "guide" ? "PDF" : "ZIP"} · ${z.size}</i></a>`).join("");
 
   // ---------- Card hover: the yellow spreads from (and shrinks back to) the mouse position ----------
   const setOrigin = (c, e) => { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; c.style.setProperty("--x", x + "px"); c.style.setProperty("--y", y + "px"); c.style.setProperty("--d", 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 8 + "px"); };
