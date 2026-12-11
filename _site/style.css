@@ -602,3 +602,13 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 .card:hover .file small, .card:hover .file span { color: inherit; opacity: .8; }
 .card:hover .file:hover, [data-theme="dark"] .card:hover .file:hover { background: #fff; color: #03245c; }
 .card:hover .badge { background: #fff; color: #2e59dc; }
+
+/* ===== All hovers use the blue (#2e59dc) with white text — light and dark mode ===== */
+.btn--light:hover, [data-theme="dark"] .btn--light:hover,
+.pack:hover, [data-theme="dark"] .pack:hover,
+.play__item:hover, [data-theme="dark"] .play__item:hover,
+.play__tools button:hover, [data-theme="dark"] .play__tools button:hover,
+.theme-toggle:hover, [data-theme="dark"] .theme-toggle:hover { background: #2e59dc; color: #fff; }
+.pack:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); }  /* keeps the box visible on the blue section */
+.play__item:hover span, .play__item:hover b { color: #fff; }
+.play__tools button.is-primary:hover, [data-theme="dark"] .play__tools button.is-primary:hover { background: #2e59dc; color: #fff; }
