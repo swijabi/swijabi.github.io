@@ -516,14 +516,37 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 [data-theme="dark"] .cgrid, [data-theme="dark"] .combo { box-shadow: 0 0 0 1px var(--line-2); }
 
 
-/* ===== Guidebook: fit tabs + page on one screen, colored chapter tabs ===== */
-.book__stage { width: min(100%, calc((100svh - 350px) * 16 / 9)); margin-inline: auto; }
+/* ===== Guidebook: chapters on the left, page on the right ===== */
+.toc__subs { display: none !important; }            /* section buttons row removed */
+.book { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: "toc stage" "toc progress" "toc bar"; column-gap: 18px; align-items: start; }
+.book .toc { grid-area: toc; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto; padding: 2px; max-height: calc(100svh - 150px); align-self: stretch; }
+.book .book__stage { grid-area: stage; width: min(100%, calc((100svh - 240px) * 16 / 9)); margin-inline: auto; }
+.book .book__progress { grid-area: progress; }
+.book .book__bar { grid-area: bar; }
 .book:fullscreen .book__stage { width: 100%; margin: 0; }
-.book .toc .toc__tab { background: var(--c); color: var(--t); opacity: .8; }
-.book .toc .toc__tab:hover { opacity: 1; background: var(--c); }
-.book .toc .toc__tab.is-on { opacity: 1; background: var(--c); color: var(--t); box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--c); }
-.book .toc .toc__tab .toc__k { background: #fff; color: #03245c; box-shadow: none; }
-.book .toc .toc__tab .toc__p { opacity: .75; }
-.book .toc { padding: 6px 6px 14px; }
-.book .toc__sub.is-on { background: var(--c, var(--electric)); color: var(--t, #fff); }
-.book .book__progress button i { background: var(--c); }
+
+/* Chapter tabs: one brand color (Electric Blue) — soft tint, full color when selected */
+.book .toc .toc__tab { flex: none; background: rgba(69,120,255,.1); color: var(--ink); }
+.book .toc .toc__tab:hover { background: rgba(69,120,255,.2); transform: translateX(3px); }
+.book .toc .toc__tab.is-on { background: var(--electric); color: #fff; }
+.book .toc .toc__tab .toc__k { background: #fff; color: var(--electric); box-shadow: inset 0 0 0 1.5px rgba(69,120,255,.35); }
+.book .toc .toc__tab.is-on .toc__k { box-shadow: none; }
+[data-theme="dark"] .book .toc .toc__tab { background: rgba(69,120,255,.16); }
+[data-theme="dark"] .book .toc .toc__tab:hover { background: rgba(69,120,255,.28); }
+[data-theme="dark"] .book .toc .toc__tab.is-on { background: var(--electric); }
+
+@media (max-width: 860px) {
+  .book { display: block; }
+  .book .toc { flex-direction: row; overflow-x: auto; overflow-y: hidden; max-height: none; padding: 4px 2px 14px; }
+  .book .toc .toc__tab { flex: 1 0 150px; }
+  .book .toc .toc__tab:hover { transform: none; }
+  .book .book__stage { width: 100%; }
+}
+/* chapter list matches the page's height */
+@media (min-width: 861px) {
+  .book { grid-template-areas: "toc stage" ". progress" ". bar"; }
+  .book .toc { max-height: none; align-self: stretch; overflow: hidden; }
+  .book .toc .toc__tab { flex: 1 1 0; min-height: 0; }
+}
+/* keep swaying section illustrations from widening the page */
+.section { overflow-x: clip; }

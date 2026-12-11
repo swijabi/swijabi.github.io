@@ -189,18 +189,14 @@
   const subOf = (c, p) => c.subs.filter(s => s[1] <= p).pop() || c.subs[0];
   $("#guideSize").textContent = D.guide.size;
 
-  // Each chapter gets its own brand color: [background, text]
-  const CH_COLORS = [["#4578ff", "#ffffff"], ["#1f57e4", "#ffffff"], ["#471e81", "#ffffff"], ["#fee154", "#03245c"],
-                     ["#8070de", "#ffffff"], ["#ff5229", "#ffffff"], ["#ff5ec3", "#03245c"], ["#7c82d8", "#ffffff"]];
-  const chColor = i => `--c:${CH_COLORS[i % CH_COLORS.length][0]};--t:${CH_COLORS[i % CH_COLORS.length][1]}`;
   toc.innerHTML = CHAPTERS.map((c, i) => `
-    <button class="toc__tab" data-ch="${i}" style="${chColor(i)}">
+    <button class="toc__tab" data-ch="${i}">
       <span class="toc__k">${c.k}</span>
       <span class="toc__t">${c.t}</span>
       <span class="toc__p">${c.from === c.to ? "p." + pad(c.from) : `pp. ${pad(c.from)}–${pad(c.to)}`}</span>
     </button>`).join("");
   $$(".toc__tab", toc).forEach(b => b.onclick = () => go(CHAPTERS[+b.dataset.ch].from));
-  $("#bookProgress").innerHTML = CHAPTERS.map((c, i) => `<button data-ch="${i}" style="flex:${c.to - c.from + 1};${chColor(i)}" title="${c.t}"><i></i></button>`).join("");
+  $("#bookProgress").innerHTML = CHAPTERS.map((c, i) => `<button data-ch="${i}" style="flex:${c.to - c.from + 1}" title="${c.t}"><i></i></button>`).join("");
   $$("#bookProgress button").forEach(b => b.onclick = () => go(CHAPTERS[+b.dataset.ch].from));
 
   let shownChapter = null;
@@ -216,13 +212,12 @@
     page = Math.max(1, Math.min(N, p));
     const c = chapterOf(page), s = subOf(c, page);
     renderChapter(c);
-    $("#book").setAttribute("style", chColor(CHAPTERS.indexOf(c)));
     img.classList.add("fade"); img.style.setProperty("--dir", dir);
     const next = new Image(); next.src = src(page);
     next.onload = () => { if (next.src.endsWith(src(page))) { img.src = next.src; img.classList.remove("fade"); } };
     [page + 1, page - 1].forEach(q => { if (q >= 1 && q <= N) new Image().src = src(q); });
     $$(".toc__tab", toc).forEach(b => b.classList.toggle("is-on", CHAPTERS[+b.dataset.ch] === c));
-    const activeTab = $(".toc__tab.is-on", toc); toc.scrollTo({ left: activeTab.offsetLeft - toc.clientWidth / 2 + activeTab.clientWidth / 2, behavior: "smooth" });
+    const activeTab = $(".toc__tab.is-on", toc); toc.scrollTo({ left: activeTab.offsetLeft - toc.clientWidth / 2 + activeTab.clientWidth / 2, top: activeTab.offsetTop - toc.clientHeight / 2 + activeTab.clientHeight / 2, behavior: "smooth" });
     $$(".toc__sub", subsEl).forEach(b => b.classList.toggle("is-on", +b.dataset.p === s[1]));
     $$("#bookProgress button").forEach(b => {
       const ch = CHAPTERS[+b.dataset.ch], len = ch.to - ch.from + 1;
