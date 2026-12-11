@@ -514,3 +514,16 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 [data-theme="dark"] .play__tools button.is-primary:hover { background: var(--electric); color: #fff; }
 [data-theme="dark"] .play__bg.is-on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #fff8ef; }
 [data-theme="dark"] .cgrid, [data-theme="dark"] .combo { box-shadow: 0 0 0 1px var(--line-2); }
+
+
+/* ===== Guidebook: fit tabs + page on one screen, colored chapter tabs ===== */
+.book__stage { width: min(100%, calc((100svh - 350px) * 16 / 9)); margin-inline: auto; }
+.book:fullscreen .book__stage { width: 100%; margin: 0; }
+.book .toc .toc__tab { background: var(--c); color: var(--t); opacity: .8; }
+.book .toc .toc__tab:hover { opacity: 1; background: var(--c); }
+.book .toc .toc__tab.is-on { opacity: 1; background: var(--c); color: var(--t); box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--c); }
+.book .toc .toc__tab .toc__k { background: #fff; color: #03245c; box-shadow: none; }
+.book .toc .toc__tab .toc__p { opacity: .75; }
+.book .toc { padding: 6px 6px 14px; }
+.book .toc__sub.is-on { background: var(--c, var(--electric)); color: var(--t, #fff); }
+.book .book__progress button i { background: var(--c); }
