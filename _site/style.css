@@ -576,3 +576,20 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 [data-theme="dark"] .play__tools button:hover,
 [data-theme="dark"] .pack:hover { background: var(--yellow); color: var(--navy); }
 [data-theme="dark"] .play__tools button.is-primary:hover { background: var(--electric); color: #fff; }
+
+/* ===== Hero layout H: title left, three columns of illustration tiles right ===== */
+.hero .hero__inner { max-width: 50%; }
+.hero h1 { font-size: clamp(56px, 7.2vw, 132px); }
+.hero__tiles { position: absolute; z-index: 1; right: 32px; top: 112px; bottom: 32px; width: 46%; display: flex; justify-content: flex-end; align-items: center; gap: 18px; column-gap: 18px; pointer-events: none; }
+.hero__col { display: flex; flex-direction: column; gap: 18px; }
+.hero__col i { display: block; width: var(--t, 180px); height: var(--t, 180px); border-radius: 26px; background: rgba(69,120,255,.1); }
+[data-theme="dark"] .hero__col i { background: rgba(69,120,255,.13); }
+.critter.in-tile img { width: 100%; height: 100%; object-fit: contain; filter: none; }
+.critter.in-tile:hover img { filter: none; }
+@media (max-width: 860px) {
+  .hero .hero__inner { max-width: none; margin: 40px 0 auto; }
+  .hero__tiles { left: 20px; right: 20px; width: auto; top: auto; bottom: 60px; height: 41%; justify-content: center; gap: 12px; column-gap: 12px; }
+  .hero__col { gap: 12px; }
+  .hero__col i { border-radius: 18px; }
+  .critter.in-hero { opacity: 1; }
+}
