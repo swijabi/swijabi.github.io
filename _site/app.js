@@ -37,6 +37,8 @@
   }, true);
 
   // ---------- Nav ----------
+  // The SVG lens in backdrop-filter only renders in Chromium browsers; others keep the frosted blur.
+  if (navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand))) document.documentElement.classList.add("glass-lens");
   const nav = $("#nav");
   const onScroll = () => nav.classList.toggle("is-solid", scrollY > innerHeight * 0.8 - 80);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();

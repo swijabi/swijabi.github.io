@@ -70,7 +70,12 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: .95; margin
   position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; gap: 24px;
   padding: 14px 32px; transition: background .35s, box-shadow .35s, transform .35s;
 }
-.nav.is-solid { background: rgba(255,255,255,.94); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(3,36,92,.1); }
+/* Glass header (Leonardo-style): light tint + blur; Chromium also gets the refracting SVG lens */
+.nav__glass { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
+.glass-lens .nav__glass { backdrop-filter: url(#swjGlass) blur(12px) saturate(1.5); }
+.nav.is-solid .nav__glass { background: rgba(255,255,255,.34); }
 .nav__logo img { height: 22px; transition: filter .3s; }
 .nav__links { display: flex; gap: 22px; margin-left: auto; }
 .nav__links a { text-decoration: none; font-weight: 600; font-size: 15px; position: relative; }
