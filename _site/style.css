@@ -211,9 +211,9 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: .95; margin
 .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; padding: inherit; box-sizing: border-box; object-fit: contain; transition: transform .5s var(--ease), filter .3s; }
 .card:hover .card__media img { transform: scale(1.03); }
 .card__body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-/* Hover: Yellow (#fee154) spreads from where the mouse enters the card */
+/* Hover: Blue (#2e59dc) spreads from where the mouse enters the card */
 .card { position: relative; isolation: isolate; }
-.card::before { content: ""; position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--d, 600%); aspect-ratio: 1; border-radius: 50%; background: #fee154; transform: translate(-50%, -50%) scale(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); z-index: 0; pointer-events: none; }
+.card::before { content: ""; position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--d, 600%); aspect-ratio: 1; border-radius: 50%; background: #2e59dc; transform: translate(-50%, -50%) scale(0); transition: transform .6s cubic-bezier(.2,.7,.2,1); z-index: 0; pointer-events: none; }
 .card:hover::before { transform: translate(-50%, -50%) scale(1); }
 .card > * { position: relative; z-index: 1; }
 .card .card__media { background: transparent; }
@@ -593,3 +593,12 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
   .hero__col i { border-radius: 18px; }
   .critter.in-hero { opacity: 1; }
 }
+
+/* ===== Card hover fill is blue (#2e59dc): white text, light buttons — light and dark mode ===== */
+.card { transition: transform .35s var(--ease), box-shadow .35s var(--ease), color .35s; }
+.card:hover, [data-theme="dark"] .card:hover { color: #fff; }
+.card:hover .card__title small, .card:hover .card__sub { color: #fff; opacity: .75; }
+.card:hover .file, [data-theme="dark"] .card:hover .file { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+.card:hover .file small, .card:hover .file span { color: inherit; opacity: .8; }
+.card:hover .file:hover, [data-theme="dark"] .card:hover .file:hover { background: #fff; color: #03245c; }
+.card:hover .badge { background: #fff; color: #2e59dc; }
