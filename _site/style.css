@@ -612,3 +612,26 @@ html.theme-anim, html.theme-anim body, html.theme-anim * { transition: backgroun
 .pack:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); }  /* keeps the box visible on the blue section */
 .play__item:hover span, .play__item:hover b { color: #fff; }
 .play__tools button.is-primary:hover, [data-theme="dark"] .play__tools button.is-primary:hover { background: #2e59dc; color: #fff; }
+
+/* ===== Hero: Option D (index) — no illustrations ===== */
+.hero--index { justify-content: space-between; }
+.hero--index .hero__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-top: auto; padding-top: 40px; }
+.hero--index h1 { font-size: clamp(56px, 7.8vw, 144px); line-height: .95; }
+.hero__side { display: grid; gap: 18px; justify-items: end; text-align: right; padding-bottom: 12px; }
+.hero--index .eyebrow { margin: 0; }
+.hero__dl { display: inline-flex; align-items: center; padding: 14px 26px; border-radius: 99px; background: var(--ink); color: var(--bg, #fff); font-weight: 800; font-size: 17px; text-decoration: none; transition: background .2s, color .2s; }
+.hero__dl:hover { background: #2e59dc; color: #fff; }
+.hero__index { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid rgba(3,36,92,.16); margin-top: clamp(40px, 9vh, 110px); }
+.hero__index a { padding: 22px 18px 22px 0; border-bottom: 1.5px solid rgba(3,36,92,.16); display: flex; align-items: baseline; gap: 14px; font-size: clamp(20px, 1.9vw, 30px); font-weight: 500; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, padding .3s; }
+.hero__index a small { font-size: 14px; font-weight: 700; opacity: .55; }
+.hero__index a:hover { background: #2e59dc; color: #fff; padding-left: 16px; }
+.hero__index a:hover small { opacity: .85; }
+[data-theme="dark"] .hero__index, [data-theme="dark"] .hero__index a { border-color: rgba(255,248,239,.16); }
+[data-theme="dark"] .hero__dl { background: #fff8ef; color: #03245c; }
+[data-theme="dark"] .hero__dl:hover { background: #2e59dc; color: #fff; }
+@media (max-width: 860px) {
+  .hero--index .hero__top { flex-direction: column; align-items: flex-start; }
+  .hero__side { justify-items: start; text-align: left; }
+  .hero__index { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .hero__index a { padding: 16px 10px 16px 0; }
+}

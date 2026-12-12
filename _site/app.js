@@ -127,33 +127,6 @@
     critters.push(st); render(); return st;
   }
 
-  // Hero (layout H): three columns of tiles on the right, one illustration per tile.
-  // The illustrations keep every effect: bob, hover wiggle, drag, toss, tap and mouse parallax.
-  const heroArt = $("#heroArt");
-  const COLS = [["Starfish", "Fish Pair", "Red Frog"],
-                ["Star Medallion", "Seahorse", "Birds", "Flower"],
-                ["Doves", "Seashells", "Palm Trees"]];
-  const tilesEl = h("div", { class: "hero__tiles", "aria-hidden": "true" },
-    COLS.map(col => `<div class="hero__col">${col.map(() => "<i></i>").join("")}</div>`).join(""));
-  heroArt.before(tilesEl);
-  const heroCritters = [];
-  COLS.flat().forEach((n, k) => {
-    const st = critter(heroArt, n, { x: 0, y: 0, w: "0px", depth: 8, rot: 0, cls: "in-hero in-tile", delay: k * 1.3 });
-    if (st) heroCritters.push(st);
-  });
-  const tileSlots = [...tilesEl.querySelectorAll("i")];
-  function layoutHero() {
-    const box = tilesEl.getBoundingClientRect(), gap = parseFloat(getComputedStyle(tilesEl).columnGap) || 16;
-    const t = Math.floor(Math.min((box.width - 2 * gap) / 3, (box.height - 3 * gap) / 4));
-    tilesEl.style.setProperty("--t", t + "px");
-    const art = heroArt.getBoundingClientRect();
-    heroCritters.forEach((st, i) => {
-      const r = tileSlots[i].getBoundingClientRect(), s = r.width * .76;
-      Object.assign(st.c.style, { left: (r.left - art.left + (r.width - s) / 2) + "px", top: (r.top - art.top + (r.height - s) / 2) + "px", width: s + "px", height: s + "px" });
-    });
-  }
-  layoutHero(); addEventListener("resize", layoutHero); document.fonts?.ready.then(layoutHero);
-
   // One playful element beside every section
   [["guidebook", "Starfish"], ["logos", "Seahorse"], ["colors", "Seashells"], ["type", "Doves"], ["illustrations", "Floral Hare"],
    ["printings", "Palm Trees"], ["mockups", "Fish"], ["everything", "Red Frog"]].forEach(([id, n], k) => {
